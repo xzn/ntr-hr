@@ -1,4 +1,4 @@
-FROM docker.io/library/archlinux:base-devel-20260823.0.578598
+FROM docker.io/library/archlinux:base-devel-20261108.0.623074
 
 ENV DEVKITPRO=/opt/devkitpro
 ENV DEVKITARM=/opt/devkitpro/devkitARM
@@ -25,6 +25,7 @@ RUN pacman -Syuu llvm clang rustup wget cmake ninja python git lld unzip vim zip
     mkdir compiler-rt-build && \
     cd compiler-rt-build && \
         cmake "../llvm-project-$CLANG_VERSION.src/compiler-rt" -G Ninja \
+            -DCOMPILER_RT_ARM_OPTIMIZED_FP=OFF \
             -DCMAKE_TRY_COMPILE_TARGET_TYPE=STATIC_LIBRARY \
             -DCOMPILER_RT_OS_DIR="baremetal" \
             -DCOMPILER_RT_BUILD_BUILTINS=ON \
@@ -42,14 +43,14 @@ RUN pacman -Syuu llvm clang rustup wget cmake ninja python git lld unzip vim zip
             -DCOMPILER_RT_BAREMETAL_BUILD=ON \
             -DCOMPILER_RT_DEFAULT_TARGET_ONLY=ON \
             -DLLVM_CONFIG_PATH=/usr/bin/llvm-config \
-            -DCMAKE_C_FLAGS="-march=armv6k -mfloat-abi=hard" \
-            -DCMAKE_ASM_FLAGS="-march=armv6k -mfloat-abi=hard" \
+            -DCMAKE_C_FLAGS="-march=armv6k -mtune=mpcore -mfpu=vfpv2 -mfloat-abi=hard" \
+            -DCMAKE_ASM_FLAGS="-march=armv6k -mtune=mpcore -mfpu=vfpv2 -mfloat-abi=hard" \
             -DCOMPILER_RT_INCLUDE_TESTS=OFF && \
         ninja && \
         ninja install && \
         cd .. && \
     rm -rf "llvm-project-$CLANG_VERSION.src.tar.xz" "llvm-project-$CLANG_VERSION.src" compiler-rt-build && \
-    export RUST_VERSION=2026-08-02 && \
+    export RUST_VERSION=2026-11-22 && \
     rustup toolchain install nightly-$RUST_VERSION && \
     rustup component add rust-src && \
     pacman-key --recv BC26F752D25B92CE272E0F44F7FD5492264BB9D0 --keyserver keyserver.ubuntu.com && \

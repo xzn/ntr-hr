@@ -8,7 +8,7 @@ crate-type = ["staticlib"]
 
 [dependencies]
 libc = { version = "0.2.180", default-features = false }
-oorandom = "11.1.5"
+oorandom = { version = "11.1.5", optional = true }
 function_name = "0.3.0"
 # Modified to work with union types
 const-default = { path = "../../const_default", version = "1.0.0", features = [
@@ -20,5 +20,6 @@ const-default = { path = "../../const_default", version = "1.0.0", features = [
 bindgen = "0.72.1"
 
 [features]
+default = ["dep:oorandom"]
 o3ds = []
 mem3 = ["o3ds"]

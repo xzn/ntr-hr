@@ -1,7 +1,7 @@
 [build]
 target = "armv6k-nintendo-3ds"
 target-dir = "target"
-rustflags = ["-C", "panic=abort"]
+rustflags = ["-Znext-solver=coherence", "-C", "panic=abort"]
 
 [unstable]
 build-std = ["core"]

@@ -1,4 +1,4 @@
-# Need 2026-08-02 nightly rust for now
+# Need 2026-11-22 nightly rust for now
 
 DEV_BIN_DIR := $(DEVKITARM)/bin
 UNAME := $(shell uname)
@@ -18,11 +18,11 @@ CLANG_FLAGS += -Wno-c2x-extensions -Wno-reserved-user-defined-literal
 ifeq ($(USE_CLANG),1)
 CC = $(CC_NAME) clang $(CLANG_FLAGS)
 CXX = $(CC_NAME) clang++ $(CLANG_FLAGS)
-RSFLAGS = RUSTFLAGS="-C panic=abort -Clinker-plugin-lto"
+RSFLAGS = RUSTFLAGS="-Znext-solver=coherence -C panic=abort -Clinker-plugin-lto"
 else
 CC = $(CC_NAME) $(DEV_BIN_DIR)/arm-none-eabi-gcc
 CXX = $(CC_NAME) $(DEV_BIN_DIR)/arm-none-eabi-g++
-RSFLAGS = RUSTFLAGS="-C panic=abort"
+RSFLAGS = RUSTFLAGS="-Znext-solver=coherence -C panic=abort"
 endif
 
 ifeq ($(USE_LTO),1)
@@ -152,10 +152,10 @@ $(LIB_NWM_RS): $(shell find source/nwm_rs -type f) $(shell find . -name '*.h' -t
 	$(RSFLAGS) cargo -Z unstable-options -C source/nwm_rs build --target-dir $(shell realpath target) --release
 
 $(LIB_NWM_RS_O3DS): $(shell find source/nwm_rs -type f) $(shell find . -name '*.h' -type f)
-	$(RSFLAGS) cargo -Z unstable-options -C source/nwm_rs build --target-dir $(shell realpath target-o3ds) --features o3ds --release
+	$(RSFLAGS) cargo -Z unstable-options -C source/nwm_rs build --target-dir $(shell realpath target-o3ds) --no-default-features --features o3ds --release
 
 $(LIB_NWM_RS_MEM3): $(shell find source/nwm_rs -type f) $(shell find . -name '*.h' -type f)
-	$(RSFLAGS) cargo -Z unstable-options -C source/nwm_rs build --target-dir $(shell realpath target-mem3) --features mem3,o3ds --release
+	$(RSFLAGS) cargo -Z unstable-options -C source/nwm_rs build --target-dir $(shell realpath target-mem3) --no-default-features --features mem3,o3ds --release
 
 libctru_ntr.a: $(CTRU_DIR)/lib/libctru.a
 	$(CP_CMD)

@@ -166,7 +166,7 @@ void releaseVideo(void) {
 
 // From libctru
 static u32 const kDelay = 16, kInterval = 4;
-static u32 kOld, kHeld, kDown, kUp, kRepeat, kCount = kDelay;
+static u32 kOld, kHeld, kDown, __attribute__((unused)) kUp, kRepeat, kCount = kDelay;
 #define UI_THREAD_DELAY (25 * 1000 * 1000)
 
 static void uiScanInput(void) {

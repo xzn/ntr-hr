@@ -22,8 +22,8 @@ static u32 plgEntriesCount;
 typedef int (*drawStringTypeDef)(char *str, int x, int y, u8 r, u8 g, u8 b, int newLine);
 typedef char *(*translateTypeDef)(char *str);
 
-static translateTypeDef plgTranslateCallback;
-static drawStringTypeDef plgDrawStringCallback;
+static translateTypeDef __attribute__((unused)) plgTranslateCallback;
+static drawStringTypeDef __attribute__((unused)) plgDrawStringCallback;
 
 typedef u32 (*OverlayFnTypedef)(u32 isDisplay1, u32 addr, u32 addrB, u32 width, u32 format);
 void plgSetBufferSwapHandle(u32 isDisplay1, u32 addr, u32 addrB, u32 stride, u32 format, u32 flushAlways) {
